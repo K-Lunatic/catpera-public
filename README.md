@@ -1,6 +1,6 @@
 # Catpera Symphony
 
-[공개 체험판](https://k-lunatic.github.io/catpera-public/)에서 **무대 열기 → Play** 순서로 예제 MIDI를 재생할 수 있습니다.
+[공개 체험판](https://catpera.vercel.app/)에서 **무대 열기 → Play** 순서로 예제 MIDI를 재생할 수 있습니다.
 
 
 > **웹 브라우저에서 펼쳐지는 3D 인터랙티브 고양이 교향악단** > `Tone.js`의 강력한 오디오 엔진과 `Three.js(R3F)`의 3D 렌더링을 결합하여, MIDI 데이터에 맞춰 실시간으로 반응하는 고성능 시청각 시뮬레이터입니다.
@@ -30,7 +30,7 @@
 
 ![Catpera key flow](docs/catpera-flow.svg)
 
-**체험 포인트:** [공개 체험판](https://k-lunatic.github.io/catpera-public/)에서 **무대 열기 → Play** 순서로 핵심 흐름을 확인할 수 있습니다.
+**체험 포인트:** [공개 체험판](https://catpera.vercel.app/)에서 **무대 열기 → Play** 순서로 핵심 흐름을 확인할 수 있습니다.
 
 ## Performance Notes
 
