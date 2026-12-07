@@ -83,7 +83,7 @@ export default function OrchestraScene({ rows, layoutSettings, currentPage, isPl
   return (
     <Canvas
       style={{ position: "absolute", inset: 0 }}
-      dpr={compact ? 1 : [1, 1.5]}
+      dpr={compact ? 1 : [1, 1.25]}
       shadows={compact ? false : { type: THREE.PCFShadowMap }}
       camera={{ position: compact ? [0, 36, -61] : [0, 30, -50], fov: compact ? 58 : 40 }}
       fallback={<p role="status">이 브라우저에서는 3D 무대를 열 수 없습니다. 음악은 재생할 수 있습니다.</p>}
@@ -96,11 +96,11 @@ export default function OrchestraScene({ rows, layoutSettings, currentPage, isPl
         <Suspense fallback={null}>
           <FloatingIslandRocks />
 
-          <InstancedGroup count={compact ? 350 : 900} geo={GEO.grass} mat={MAT.grass} onSetup={handleGrassSetup} />
-          <InstancedGroup count={CONFIG.PEBBLE_COUNT} geo={GEO.slab} mat={MAT.slab} onSetup={handleSlabSetup} />
-          <InstancedGroup count={compact ? 24 : 65} geo={GEO.pebble} mat={MAT.pebble} onSetup={handlePebbleSetup} />
+          <InstancedGroup count={compact ? 220 : 600} geo={GEO.grass} mat={MAT.grass} onSetup={handleGrassSetup} />
+          <InstancedGroup count={Math.min(CONFIG.PEBBLE_COUNT, compact ? 40 : 80)} geo={GEO.slab} mat={MAT.slab} onSetup={handleSlabSetup} />
+          <InstancedGroup count={compact ? 16 : 40} geo={GEO.pebble} mat={MAT.pebble} onSetup={handlePebbleSetup} />
 
-          <InstancedGroup count={compact ? 8 : 18} geo={GEO.cloud} mat={MAT.cloud} onSetup={(d, i) => {
+          <InstancedGroup count={compact ? 6 : 12} geo={GEO.cloud} mat={MAT.cloud} onSetup={(d, i) => {
             const r = 60 + getSeededRandom(i, 0, 0, 1) * 60;
             const th = getSeededRandom(i, 1, 1, 2) * Math.PI * 2;
             d.position.set(Math.cos(th) * r, 20 + getSeededRandom(i, 2, 2, 3) * 20, Math.sin(th) * r);
