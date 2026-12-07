@@ -12,6 +12,10 @@ class SceneBoundary extends Component {
     return { failed: true };
   }
 
+  componentDidCatch(error, info) {
+    console.error('Catpera 3D scene failed', error, info);
+  }
+
   render() {
     return this.state.failed
       ? <p role="status">3D 무대를 열지 못했습니다. 아래에서 음악을 재생할 수 있습니다.</p>
