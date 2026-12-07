@@ -10,8 +10,9 @@ export const AnimalCharacter = ({ modelUrl, position, rotation, notes, auraColor
   const clone = useMemo(() => {
     const clonedScene = SkeletonUtils.clone(scene);
     clonedScene.traverse((node) => {
-      if (node.isMesh || node.isSkinnedMesh) {
-        // Keep frustum culling enabled; off-screen character meshes should not be rendered.
+      if (node.isSkinnedMesh) {
+        // Skinned meshes can keep stale bounds while bones move; disable culling only for them.
+        node.frustumCulled = false;
       }
     });
     return clonedScene;
