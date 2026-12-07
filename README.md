@@ -1,13 +1,13 @@
-# 🏛️ Catpera Symphony
+# Catpera Symphony
 
 [공개 체험판](https://k-lunatic.github.io/catpera-public/)에서 **무대 열기 → Play** 순서로 예제 MIDI를 재생할 수 있습니다.
 
 
-> **웹 브라우저에서 펼쳐지는 3D 인터랙티브 고양이 교향악단 🎻** > `Tone.js`의 강력한 오디오 엔진과 `Three.js(R3F)`의 3D 렌더링을 결합하여, MIDI 데이터에 맞춰 실시간으로 반응하는 고성능 시청각 시뮬레이터입니다.
+> **웹 브라우저에서 펼쳐지는 3D 인터랙티브 고양이 교향악단** > `Tone.js`의 강력한 오디오 엔진과 `Three.js(R3F)`의 3D 렌더링을 결합하여, MIDI 데이터에 맞춰 실시간으로 반응하는 고성능 시청각 시뮬레이터입니다.
 
 <br/>
 
-## 🛠 Tech Stack
+## Tech Stack
 
 | Category | Technology | Description |
 | :--- | :--- | :--- |
@@ -17,7 +17,7 @@
 
 <br/>
 
-## ✨ Key Features
+## Key Features
 
 - **동적 오케스트라 배치**: 파싱된 MIDI 트랙 수와 악기군(`instrument.family`)에 따라 원형 단상(Curved Stage) 위에 연주자들을 자동으로 레이아웃합니다.
 - **실시간 오디오-비주얼 동기화**: `requestAnimationFrame`을 통해 오디오 진행도와 3D 애니메이션(메쉬 크기, 회전, 발광 효과)을 60fps로 완벽하게 동기화합니다.
@@ -26,7 +26,7 @@
 
 <br/>
 
-## 🎬 Key Flow
+## Key Flow
 
 ```mermaid
 flowchart LR
@@ -41,7 +41,7 @@ flowchart LR
 
 **체험 포인트:** [공개 체험판](https://k-lunatic.github.io/catpera-public/)에서 **무대 열기 → Play** 순서로 핵심 흐름을 확인할 수 있습니다.
 
-## ⚡ Performance Notes
+## Performance Notes
 
 - 정적 환경 프랍은 `InstancedMesh`로 묶어 draw call을 줄입니다.
 - MIDI 트랙 기반 배치 계산은 `useMemo`로 캐싱해 재생 중 불필요한 재계산을 피합니다.
@@ -50,7 +50,7 @@ flowchart LR
 
 <br/>
 
-## 🏗 Architecture & State Management
+## Architecture & State Management
 
 앱의 상태는 **단일 진실 공급원(Single Source of Truth)** 패턴을 유지하며, 렌더링 최적화를 위해 상태(State)와 파생 데이터(Derived Data)를 철저히 분리했습니다.
 
@@ -66,7 +66,7 @@ const currentPage = Math.min(Math.floor((playback.current / playback.duration) *
 
 <br/>
 
-## ⚙️ Implementation Details
+## Implementation Details
 
 <details>
 <summary><b>1. MIDI 파싱 및 악기군 자동 분류 로직</b></summary>
