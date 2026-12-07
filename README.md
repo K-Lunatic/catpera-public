@@ -26,6 +26,30 @@
 
 <br/>
 
+## 🎬 Key Flow
+
+```mermaid
+flowchart LR
+    MIDI["MIDI 입력"] --> Parse["트랙·악기군 파싱"]
+    Parse --> Layout["극좌표 기반 무대 배치"]
+    Layout --> Scene["Three.js 3D 씬"]
+    MIDI --> Audio["Tone.js 오디오 스케줄러"]
+    Audio --> Sync["재생 위치 동기화"]
+    Scene --> Sync
+    Sync --> View["고양이 오케스트라 시각화"]
+```
+
+**체험 포인트:** [공개 체험판](https://k-lunatic.github.io/catpera-public/)에서 **무대 열기 → Play** 순서로 핵심 흐름을 확인할 수 있습니다.
+
+## ⚡ Performance Notes
+
+- 정적 환경 프랍은 `InstancedMesh`로 묶어 draw call을 줄입니다.
+- MIDI 트랙 기반 배치 계산은 `useMemo`로 캐싱해 재생 중 불필요한 재계산을 피합니다.
+- 오디오 진행도와 3D 반응은 `requestAnimationFrame` 루프에서 한 번에 동기화합니다.
+- 3D 모델과 무거운 화면은 지연 로딩해 초기 화면 진입 비용을 낮춥니다.
+
+<br/>
+
 ## 🏗 Architecture & State Management
 
 앱의 상태는 **단일 진실 공급원(Single Source of Truth)** 패턴을 유지하며, 렌더링 최적화를 위해 상태(State)와 파생 데이터(Derived Data)를 철저히 분리했습니다.
