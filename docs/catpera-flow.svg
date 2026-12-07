@@ -4,29 +4,29 @@
   <defs>
     <linearGradient id="bg" x1="0" x2="1">
       <stop offset="0" stop-color="#111827"/>
-      <stop offset="1" stop-color="#312e81"/>
+      <stop offset="1" stop-color="#164e63"/>
     </linearGradient>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-      <path d="M0,0 L10,3 L0,6 Z" fill="#c4b5fd"/>
+      <path d="M0,0 L10,3 L0,6 Z" fill="#99f6e4"/>
     </marker>
   </defs>
   <rect width="1200" height="300" rx="24" fill="url(#bg)"/>
   <g font-family="Arial, sans-serif" fill="#fff" text-anchor="middle">
     <text x="600" y="42" font-size="24" font-weight="700">Catpera · Key Flow</text>
     <g font-size="16">
-      <rect x="55" y="105" width="180" height="74" rx="14" fill="#4338ca"/>
-      <text x="145" y="136">MIDI 입력</text><text x="145" y="160" fill="#ddd6fe">곡 데이터</text>
-      <rect x="285" y="105" width="180" height="74" rx="14" fill="#5b21b6"/>
-      <text x="375" y="136">트랙 파싱</text><text x="375" y="160" fill="#ddd6fe">악기군 분류</text>
-      <rect x="515" y="105" width="180" height="74" rx="14" fill="#7e22ce"/>
-      <text x="605" y="136">무대 배치</text><text x="605" y="160" fill="#f5d0fe">극좌표 계산</text>
-      <rect x="745" y="105" width="180" height="74" rx="14" fill="#be185d"/>
-      <text x="835" y="136">오디오 동기화</text><text x="835" y="160" fill="#fbcfe8">Tone.js</text>
+      <rect x="55" y="105" width="180" height="74" rx="14" fill="#334155"/>
+      <text x="145" y="136">MIDI 입력</text><text x="145" y="160" fill="#ccfbf1">곡 데이터</text>
+      <rect x="285" y="105" width="180" height="74" rx="14" fill="#0f766e"/>
+      <text x="375" y="136">트랙 파싱</text><text x="375" y="160" fill="#ccfbf1">악기군 분류</text>
+      <rect x="515" y="105" width="180" height="74" rx="14" fill="#0d9488"/>
+      <text x="605" y="136">무대 배치</text><text x="605" y="160" fill="#ccfbf1">극좌표 계산</text>
+      <rect x="745" y="105" width="180" height="74" rx="14" fill="#d97706"/>
+      <text x="835" y="136">오디오 동기화</text><text x="835" y="160" fill="#fef3c7">Tone.js</text>
       <rect x="975" y="105" width="170" height="74" rx="14" fill="#c2410c"/>
-      <text x="1060" y="136">3D 시각화</text><text x="1060" y="160" fill="#fed7aa">React Three Fiber</text>
+      <text x="1060" y="136">3D 시각화</text><text x="1060" y="160" fill="#ffedd5">React Three Fiber</text>
     </g>
   </g>
-  <g stroke="#c4b5fd" stroke-width="3" fill="none" marker-end="url(#arrow)">
+  <g stroke="#99f6e4" stroke-width="3" fill="none" marker-end="url(#arrow)">
     <path d="M235 142 H280"/><path d="M465 142 H510"/><path d="M695 142 H740"/><path d="M925 142 H970"/>
   </g>
 </svg>
