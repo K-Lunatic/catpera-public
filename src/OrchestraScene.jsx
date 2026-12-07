@@ -46,7 +46,7 @@ const getSurfacePoint = (avoidStage = false, targetX = null, targetZ = null, see
 };
 
 export default function OrchestraScene({ rows, layoutSettings, currentPage, isPlaying, getCurrentTime }) {
-  const compact = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+  const compact = window.matchMedia('(max-width: 768px)').matches;
   const archPlacements = useMemo(() => [
     { x: -28, z: 18, rot: Math.PI / 4, s: 1001 },
     { x: 32, z: -12, rot: -Math.PI / 6, s: 1002 },
@@ -83,7 +83,7 @@ export default function OrchestraScene({ rows, layoutSettings, currentPage, isPl
   return (
     <Canvas
       style={{ position: "absolute", inset: 0 }}
-      dpr={compact ? 1 : [1, 1.25]}
+      dpr={compact ? 1 : [1, 1.5]}
       shadows={compact ? false : { type: THREE.PCFShadowMap }}
       camera={{ position: compact ? [0, 36, -61] : [0, 30, -50], fov: compact ? 58 : 40 }}
       fallback={<p role="status">이 브라우저에서는 3D 무대를 열 수 없습니다. 음악은 재생할 수 있습니다.</p>}
