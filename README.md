@@ -28,16 +28,7 @@
 
 ## Key Flow
 
-```mermaid
-flowchart LR
-    MIDI["MIDI 입력"] --> Parse["트랙·악기군 파싱"]
-    Parse --> Layout["극좌표 기반 무대 배치"]
-    Layout --> Scene["Three.js 3D 씬"]
-    MIDI --> Audio["Tone.js 오디오 스케줄러"]
-    Audio --> Sync["재생 위치 동기화"]
-    Scene --> Sync
-    Sync --> View["고양이 오케스트라 시각화"]
-```
+![Catpera key flow](docs/catpera-flow.svg)
 
 **체험 포인트:** [공개 체험판](https://k-lunatic.github.io/catpera-public/)에서 **무대 열기 → Play** 순서로 핵심 흐름을 확인할 수 있습니다.
 
