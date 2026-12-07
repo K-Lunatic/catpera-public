@@ -96,11 +96,11 @@ export default function OrchestraScene({ rows, layoutSettings, currentPage, isPl
         <Suspense fallback={null}>
           <FloatingIslandRocks />
 
-          <InstancedGroup count={compact ? 350 : 900} geo={GEO.grass} mat={MAT.grass} onSetup={handleGrassSetup} />
-          <InstancedGroup count={CONFIG.PEBBLE_COUNT} geo={GEO.slab} mat={MAT.slab} onSetup={handleSlabSetup} />
-          <InstancedGroup count={compact ? 24 : 65} geo={GEO.pebble} mat={MAT.pebble} onSetup={handlePebbleSetup} />
+          <InstancedGroup count={compact ? 300 : 700} geo={GEO.grass} mat={MAT.grass} onSetup={handleGrassSetup} />
+          <InstancedGroup count={Math.min(CONFIG.PEBBLE_COUNT, 96)} geo={GEO.slab} mat={MAT.slab} onSetup={handleSlabSetup} />
+          <InstancedGroup count={compact ? 20 : 48} geo={GEO.pebble} mat={MAT.pebble} onSetup={handlePebbleSetup} />
 
-          <InstancedGroup count={compact ? 8 : 18} geo={GEO.cloud} mat={MAT.cloud} onSetup={(d, i) => {
+          <InstancedGroup count={compact ? 6 : 14} geo={GEO.cloud} mat={MAT.cloud} onSetup={(d, i) => {
             const r = 60 + getSeededRandom(i, 0, 0, 1) * 60;
             const th = getSeededRandom(i, 1, 1, 2) * Math.PI * 2;
             d.position.set(Math.cos(th) * r, 20 + getSeededRandom(i, 2, 2, 3) * 20, Math.sin(th) * r);
