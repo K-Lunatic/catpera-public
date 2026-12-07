@@ -34,10 +34,11 @@
 
 ## Performance Notes
 
-- 정적 환경 프랍은 `InstancedMesh`로 묶어 draw call을 줄입니다.
-- MIDI 트랙 기반 배치 계산은 `useMemo`로 캐싱해 재생 중 불필요한 재계산을 피합니다.
-- 오디오 진행도와 3D 반응은 `requestAnimationFrame` 루프에서 한 번에 동기화합니다.
-- 3D 모델과 무거운 화면은 지연 로딩해 초기 화면 진입 비용을 낮춥니다.
+- 정적 환경 프랍은 `InstancedMesh`로 묶고, 장식물 수를 화면 크기에 따라 줄여 draw call과 초기 배치 비용을 낮춥니다.
+- 캐릭터 모델은 기본 frustum culling을 유지하고, 화면 밖 메쉬를 렌더링하지 않습니다.
+- 캐릭터별 오라 조명은 데스크톱에서도 최대 8개로 제한하고, 터치·소형 화면에서는 끕니다.
+- MIDI 트랙 기반 배치와 애니메이션 이름 탐색은 `useMemo`로 캐싱합니다.
+- 오디오 진행도와 3D 반응은 `requestAnimationFrame` 루프에서 동기화하고, 3D 화면은 지연 로딩합니다.
 
 <br/>
 
