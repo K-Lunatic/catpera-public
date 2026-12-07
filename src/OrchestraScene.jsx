@@ -128,7 +128,7 @@ export default function OrchestraScene({ rows, layoutSettings, currentPage, isPl
               ))}
               <Suspense fallback={null}>
               {layoutSettings.map((s, i) => (
-                <AnimalCharacter key={`cat-${i}`} modelUrl={`${import.meta.env.BASE_URL}models/character.glb`} position={s.position} rotation={s.rotation} notes={s.notes} auraColor={s.color} isPlaying={isPlaying} getCurrentTime={getCurrentTime} />
+                <AnimalCharacter key={`cat-${i}`} modelUrl={`${import.meta.env.BASE_URL}models/character.glb`} position={s.position} rotation={s.rotation} notes={s.notes} auraColor={s.color} isPlaying={isPlaying} getCurrentTime={getCurrentTime} showAura={!compact && i < 8} />
               ))}
               </Suspense>
             </group>
