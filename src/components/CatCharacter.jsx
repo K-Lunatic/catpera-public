@@ -13,6 +13,17 @@ export const AnimalCharacter = ({ modelUrl, position, rotation, notes, auraColor
       if (node.isMesh || node.isSkinnedMesh) {
         node.frustumCulled = false;
         node.castShadow = true;
+
+        const materials = Array.isArray(node.material) ? node.material : [node.material];
+        materials.filter(Boolean).forEach((material) => {
+          material.transparent = false;
+          material.alphaTest = 0;
+          material.depthTest = true;
+          material.depthWrite = true;
+          material.side = THREE.DoubleSide;
+          if (material.map) material.map.colorSpace = THREE.SRGBColorSpace;
+          material.needsUpdate = true;
+        });
       }
     });
     return clonedScene;
