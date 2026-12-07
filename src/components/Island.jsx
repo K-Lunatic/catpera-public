@@ -2,7 +2,7 @@ import React, { useRef, useLayoutEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import { GEO, MAT, ISLAND_ROCKS, getSeededRandom } from '../constants';
 
-export const InstancedGroup = ({ count, geo, mat, onSetup }) => {
+export const InstancedGroup = ({ count, geo, mat, onSetup, castShadow = false, receiveShadow = false }) => {
   const meshRef = useRef();
   useLayoutEffect(() => {
     if (!meshRef.current) return;
@@ -14,7 +14,7 @@ export const InstancedGroup = ({ count, geo, mat, onSetup }) => {
     }
     meshRef.current.instanceMatrix.needsUpdate = true;
   }, [count, geo, mat, onSetup]); 
-  return <instancedMesh ref={meshRef} args={[geo, mat, count]} castShadow receiveShadow />;
+  return <instancedMesh ref={meshRef} args={[geo, mat, count]} castShadow={castShadow} receiveShadow={receiveShadow} />;
 };
 
 export const MajesticPillar = ({ position, rotation, hasMoss = false }) => (
