@@ -4,26 +4,15 @@ import { useGLTF, useAnimations } from '@react-three/drei';
 import * as THREE from 'three';
 import { SkeletonUtils } from 'three-stdlib';
 
-export const AnimalCharacter = ({ modelUrl, position, rotation, notes, auraColor, isPlaying, getCurrentTime, showAura = false }) => {
+export const AnimalCharacter = ({ modelUrl, position, rotation, notes, auraColor, isPlaying, getCurrentTime }) => {
   const { scene, animations } = useGLTF(modelUrl);
   
   const clone = useMemo(() => {
     const clonedScene = SkeletonUtils.clone(scene);
     clonedScene.traverse((node) => {
       if (node.isMesh || node.isSkinnedMesh) {
-        node.frustumCulled = false;
+        node.frustumCulled = false; 
         node.castShadow = true;
-
-        const materials = Array.isArray(node.material) ? node.material : [node.material];
-        materials.filter(Boolean).forEach((material) => {
-          material.transparent = false;
-          material.alphaTest = 0;
-          material.depthTest = true;
-          material.depthWrite = true;
-          material.side = THREE.DoubleSide;
-          if (material.map) material.map.colorSpace = THREE.SRGBColorSpace;
-          material.needsUpdate = true;
-        });
       }
     });
     return clonedScene;
@@ -32,16 +21,15 @@ export const AnimalCharacter = ({ modelUrl, position, rotation, notes, auraColor
   const { actions, names } = useAnimations(animations, clone);
   const lightRef = useRef();
   const noteCursor = useRef(0);
-  const animationNames = useMemo(() => ({
-    breathName: names.find(n => n.toLowerCase().includes('breath') || n.toLowerCase().includes('idle')) || names[0],
-    singName: names.find(n => n.toLowerCase().includes('sing')) || (names.length > 1 ? names[1] : names[0]),
-  }), [names]);
 
   useEffect(() => {
-    if (!actions || !animationNames.breathName || !animationNames.singName) return;
+    if (!actions || names.length === 0) return;
 
-    const idleAction = actions[animationNames.breathName];
-    const singAction = actions[animationNames.singName];
+    const breathName = names.find(n => n.toLowerCase().includes('breath') || n.toLowerCase().includes('idle')) || names[0];
+    const singName = names.find(n => n.toLowerCase().includes('sing')) || (names.length > 1 ? names[1] : names[0]);
+
+    const idleAction = actions[breathName];
+    const singAction = actions[singName];
 
     if (idleAction) {
       idleAction.reset().play();
@@ -51,7 +39,7 @@ export const AnimalCharacter = ({ modelUrl, position, rotation, notes, auraColor
       singAction.reset().play();
       singAction.setEffectiveWeight(0); 
     }
-  }, [actions, animationNames.breathName, animationNames.singName]);
+  }, [actions, names, isPlaying]);
 
   useFrame((_, delta) => {
     if (!actions || names.length === 0) return;
@@ -100,7 +88,7 @@ export const AnimalCharacter = ({ modelUrl, position, rotation, notes, auraColor
 
   return (
     <group position={position} rotation={rotation}>
-      {showAura && <pointLight ref={lightRef} color={auraColor} distance={3} decay={2} intensity={0.1} position={[0, 0.5, 0]} />}
+      <pointLight ref={lightRef} color={auraColor} distance={3} decay={2} intensity={0.1} position={[0, 0.5, 0]} />
       <primitive object={clone} />
     </group>
   );
